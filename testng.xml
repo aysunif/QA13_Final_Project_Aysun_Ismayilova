@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Final Project Suite" verbose="1">
+
+    <test name="UI Tests - Irshad.az">
+        <classes>
+            <class name="ui.HomePageTest"/>
+            <class name="ui.SearchTest"/>
+            <class name="ui.NavigationTest"/>
+            <class name="ui.CartTest"/>
+        </classes>
+    </test>
+
+    <test name="UI Tests - Toolshop Account">
+        <classes>
+            <class name="ui.toolshop.RegisterTest"/>
+            <class name="ui.toolshop.LoginTest"/>
+        </classes>
+    </test>
+
+    <test name="API Tests - Toolshop">
+        <classes>
+            <class name="api.ProductApiTest"/>
+            <class name="api.UserApiTest"/>
+            <class name="api.AccountLifecycleApiTest"/>
+        </classes>
+    </test>
+
+</suite>

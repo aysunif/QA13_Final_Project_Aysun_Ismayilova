@@ -10,6 +10,9 @@ public final class TestDataUtil {
 
     private static final String NEW_USER_PASSWORD = "Str0ng!Pass2026";
 
+    public static final String ADMIN_EMAIL = "admin@practicesoftwaretesting.com";
+    public static final String ADMIN_PASSWORD = "welcome01";
+
     private TestDataUtil() {
     }
 

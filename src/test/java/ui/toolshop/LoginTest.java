@@ -1,15 +1,19 @@
 package ui.toolshop;
 
+import api.ApiSpec;
+import api.UserApi;
 import base.ToolshopBaseTest;
+import models.UserData;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pages.toolshop.ToolshopAccountPage;
 import pages.toolshop.ToolshopHomePage;
 import pages.toolshop.ToolshopLoginPage;
-import utils.TestDataUtil;
 
 public class LoginTest extends ToolshopBaseTest {
+
+    private final UserApi userApi = new UserApi(ApiSpec.create());
 
     @DataProvider(name = "invalidLogins")
     public Object[][] invalidLogins() {
@@ -22,11 +26,13 @@ public class LoginTest extends ToolshopBaseTest {
 
     @Test(groups = {"ui", "smoke"})
     public void verifyLoginWithValidCredentials() {
+        UserData user = userApi.createUser();
+
         ToolshopAccountPage accountPage = new ToolshopHomePage(driver)
                 .goToLoginPage()
-                .loginAs(TestDataUtil.DEFAULT_CUSTOMER_EMAIL, TestDataUtil.DEFAULT_CUSTOMER_PASSWORD);
+                .loginAs(user.getEmail(), user.getPassword());
 
-        Assert.assertEquals(accountPage.getUserName(), TestDataUtil.DEFAULT_CUSTOMER_NAME,
+        Assert.assertEquals(accountPage.getUserName(), user.getFullName(),
                 "Girişdən sonra menyuda istifadəçinin adı göstərilməlidir");
     }
 
@@ -42,9 +48,11 @@ public class LoginTest extends ToolshopBaseTest {
 
     @Test(groups = {"ui", "regression"})
     public void verifyLogout() {
+        UserData user = userApi.createUser();
+
         ToolshopLoginPage loginPage = new ToolshopHomePage(driver)
                 .goToLoginPage()
-                .loginAs(TestDataUtil.DEFAULT_CUSTOMER_EMAIL, TestDataUtil.DEFAULT_CUSTOMER_PASSWORD)
+                .loginAs(user.getEmail(), user.getPassword())
                 .signOut();
 
         Assert.assertTrue(loginPage.getCurrentUrl().contains("/auth/login"),

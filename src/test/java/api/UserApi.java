@@ -3,7 +3,7 @@ package api;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.UserData;
-
+import utils.TestDataUtil;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -22,6 +22,16 @@ public class UserApi {
 
     public Response register(UserData user) {
         return given().spec(spec).body(buildRegisterBody(user)).post("/users/register");
+    }
+
+    public UserData createUser() {
+        UserData user = TestDataUtil.newUser();
+        Response response = register(user);
+        if (response.statusCode() != 201) {
+            throw new IllegalStateException("Test user could not be created. Status: "
+                    + response.statusCode() + ", body: " + response.asString());
+        }
+        return user;
     }
 
     public Response login(String email, String password) {

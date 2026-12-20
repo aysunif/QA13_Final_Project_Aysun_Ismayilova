@@ -6,7 +6,7 @@ import utils.TestDataUtil;
 
 import java.util.HashMap;
 import java.util.Map;
-
+import models.UserData;
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
@@ -16,8 +16,9 @@ public class UserApiTest extends BaseApiTest {
 
     @Test(groups = {"api", "smoke"}, description = "Valid credentials return a bearer token")
     public void verifyLoginWithValidCredentials() {
-        Response response = userApi.login(TestDataUtil.DEFAULT_CUSTOMER_EMAIL,
-                TestDataUtil.DEFAULT_CUSTOMER_PASSWORD);
+        UserData user = userApi.createUser();
+
+        Response response = userApi.login(user.getEmail(), user.getPassword());
 
         assertEquals(response.statusCode(), 200, "POST /users/login status code");
         assertFalse(response.jsonPath().getString("access_token").isBlank(), "access_token must not be blank");
